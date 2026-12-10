@@ -1,0 +1,5 @@
+import {readFile,writeFile,mkdir,cp,rm,readdir} from 'node:fs/promises';
+const assets={};for(const name of await readdir('ui')){if(!/\.(html|js|css)$/.test(name))continue;assets['/'+name]={body:await readFile('ui/'+name,'utf8'),type:name.endsWith('.html')?'text/html;charset=utf-8':name.endsWith('.css')?'text/css;charset=utf-8':'text/javascript;charset=utf-8'};}
+const modules=[];for(const name of ['model.js','operations-model.js','permissions.js'])modules.push((await readFile('ui/'+name,'utf8')).replace(/^import .*;\n/gm,'').replaceAll('export ',''));
+const worker=(await readFile('worker/index.js','utf8')).replace('/* SERVER_MODULES */',modules.join('\n')).replace('__ACCOUNTS__',await readFile('worker/demo-accounts.json','utf8')).replace('__ASSETS__',JSON.stringify(assets));
+await rm('dist',{recursive:true,force:true});await mkdir('dist/server',{recursive:true});await mkdir('dist/.openai',{recursive:true});await writeFile('dist/server/index.js',worker);await cp('.openai/hosting.json','dist/.openai/hosting.json');await cp('drizzle','dist/drizzle',{recursive:true});console.log('Built Mini/B staff Worker.');
