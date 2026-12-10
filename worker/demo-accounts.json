@@ -1,0 +1,137 @@
+[
+  {
+    "username": "admin",
+    "name": "Demo Administrator",
+    "role": "admin",
+    "department": null,
+    "id": "demo-admin",
+    "salt": "e319d29dd143297b1286ed85088f4783",
+    "password_hash": "ed34115e149dcda90fc06cc9b61decb72aeb09033ed24e1040e94548c43a9c07"
+  },
+  {
+    "username": "md",
+    "name": "Demo Managing Director",
+    "role": "director",
+    "department": null,
+    "id": "demo-md",
+    "salt": "96e199dfdadb89fd162ba2f506d867bd",
+    "password_hash": "051ff7bef65e3e2a1b52d648d06c3977b6b30d4485aa2e47bb62f461e2c5de10"
+  },
+  {
+    "username": "chief",
+    "name": "Demo Chief Officer",
+    "role": "chief",
+    "department": null,
+    "id": "demo-chief",
+    "salt": "54bb0cf3c114cc78053fe5c955a91a7a",
+    "password_hash": "3ca47afc4b18ef52c7fd3925245b118f62f152bc838f5023558554ffb5954faa"
+  },
+  {
+    "username": "security.head",
+    "name": "Demo Security Head",
+    "role": "head",
+    "department": "Security",
+    "id": "demo-security.head",
+    "salt": "e8cadcc3894ea4f6e266a81d88c2265f",
+    "password_hash": "1c7a816f8aa6ce3c07bad626ee82b09e832ffb00956ff73243f5138ffc01fbc3"
+  },
+  {
+    "username": "security.officer",
+    "name": "Demo Security Officer",
+    "role": "officer",
+    "department": "Security",
+    "id": "demo-security.officer",
+    "salt": "1abb91710ec60bccaa79285a70da23bd",
+    "password_hash": "b46db53d9b7471fd6620c6a89a624b48bb874249b6ff510bdcd142bb017c8367"
+  },
+  {
+    "username": "hr.head",
+    "name": "Demo HR Head",
+    "role": "head",
+    "department": "HR",
+    "id": "demo-hr.head",
+    "salt": "cdb59e0146de75a1c48a3f8c42524be8",
+    "password_hash": "686688f6bc76875b4e596495095e6999af206146e57b47161594c01b2c0d2d35"
+  },
+  {
+    "username": "hr.officer",
+    "name": "Demo HR Officer",
+    "role": "officer",
+    "department": "HR",
+    "id": "demo-hr.officer",
+    "salt": "4fb9ab9aad0c8ab49f095fa828f1fb28",
+    "password_hash": "1b80ef31f18f2bd46901381a4b0df724157e363f07aef5ddfcaed647293cedf9"
+  },
+  {
+    "username": "sales.head",
+    "name": "Demo Sales Head",
+    "role": "head",
+    "department": "Sales",
+    "id": "demo-sales.head",
+    "salt": "37816e3b03a78a1351d419d88c812d70",
+    "password_hash": "4c2b26a0e12a56f76892395b7c4396c49c8eec7e8e7fa64e6c5a26832dc213b7"
+  },
+  {
+    "username": "sales.officer",
+    "name": "Demo Sales Officer",
+    "role": "officer",
+    "department": "Sales",
+    "id": "demo-sales.officer",
+    "salt": "1e438888a5fc44f3dd951de5d4ba3f72",
+    "password_hash": "ae84406d400d261b82de11045bb13b1512d25ab6fd268f9134d0871d37db591f"
+  },
+  {
+    "username": "marketing.head",
+    "name": "Demo Marketing Head",
+    "role": "head",
+    "department": "Marketing",
+    "id": "demo-marketing.head",
+    "salt": "b442e097f996b106d767397d816097cd",
+    "password_hash": "5e58041505c92d698447e2bc08d785536e2bd7e55b28c6f780588e5e9823d867"
+  },
+  {
+    "username": "marketing.officer",
+    "name": "Demo Marketing Officer",
+    "role": "officer",
+    "department": "Marketing",
+    "id": "demo-marketing.officer",
+    "salt": "fa4b4d9f00e65cfdf259ad7e7480e13f",
+    "password_hash": "5b078f8659dda05a3048bf82b415cefb828abdfff20e60efffa6f9f2b87a22ba"
+  },
+  {
+    "username": "procurement.head",
+    "name": "Demo Procurement Head",
+    "role": "head",
+    "department": "Procurement",
+    "id": "demo-procurement.head",
+    "salt": "b42eaa7a0360d69ce7d330d3d93171a3",
+    "password_hash": "d73f44d63f4949900bc09923ceabb9f43747c74f6142aa8b4f23559e5cf30780"
+  },
+  {
+    "username": "procurement.officer",
+    "name": "Demo Procurement Officer",
+    "role": "officer",
+    "department": "Procurement",
+    "id": "demo-procurement.officer",
+    "salt": "36b7e5fa7fc8e76e8601bf7006a92257",
+    "password_hash": "ca79177bc4d303569c9d0da357fe66c7278b271626231b27843b82417e0067bb"
+  },
+  {
+    "username": "accounts.head",
+    "name": "Demo Accounts Head",
+    "role": "head",
+    "department": "Accounts",
+    "id": "demo-accounts.head",
+    "salt": "4d275d79e8ae1b5a71d95b78e9e39623",
+    "password_hash": "e501b6c647c6c12072f0f7fe868695ad0ce110d7e9e592f8fc036283980da5cd"
+  },
+  {
+    "username": "accounts.officer",
+    "name": "Demo Accounts Officer",
+    "role": "officer",
+    "department": "Accounts",
+    "id": "demo-accounts.officer",
+    "salt": "9b21d7c1aee01208ea617bf980aef4ff",
+    "password_hash": "55f4f3afe58efba603c84e9e2ae79892510b3bcc0a03a2b68073262e059a5ac2"
+  }
+]
