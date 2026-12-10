@@ -1,0 +1,1 @@
+{"name":"minib-staff-demo","private":true,"type":"module","scripts":{"dev":"node scripts/dev.mjs","build":"node scripts/build.mjs","test":"node --test tests/*.test.mjs","check":"node --check ui/app.js && node --check ui/operations.js && node --check ui/permissions.js && node --check dist/server/index.js"}}
