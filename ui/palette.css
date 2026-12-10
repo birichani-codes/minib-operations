@@ -1,0 +1,52 @@
+/* Four coordinated roles, informed by niki.aroca's "Golden color ratio" reel.
+   Main, light and dark share a teal hue; copper is the contrasting accent.
+   White remains the neutral reading surface. Semantic alerts keep their meanings. */
+:root {
+  --brand-main: #237b73;
+  --brand-accent: #a55e3e;
+  --brand-light: #eaf4f1;
+  --brand-dark: #123d3a;
+  --brand-accent-hover: #884a30;
+  --brand-accent-light: #faeee7;
+  --brand-on-dark: #f7fcfa;
+  --brand-muted-on-dark: #bbd5cf;
+  --brand-dark-hover: #1b4d48;
+  --brand-dark-active: #245d56;
+  --ink: #193c38;
+  --muted: #60746f;
+  --line: #dfe9e5;
+  --accent: var(--brand-main);
+  --pale: var(--brand-light);
+  --paper: #f7faf8;
+  --copper: var(--brand-accent);
+  --sidebar: var(--brand-dark);
+}
+.sidebar { background: var(--brand-dark); color: var(--brand-on-dark); }
+.sidebar nav a { color: #e1efea; }
+.sidebar nav a:hover { background: var(--brand-dark-hover); }
+.sidebar nav a.active { background: var(--brand-dark-active); color: white; box-shadow: inset 3px 0 #e1ad8b; }
+.brand>span:first-child, .brand-period, .sidebar .tiny-shield { color: #e1ad8b; }
+.sidebar .brand-caption, .sidebar .eyebrow, .sidebar .muted, .workspace-owner span { color: var(--brand-muted-on-dark); }
+.sidebar .department-block, .workspace-owner { border-color: #38645c; }
+.sidebar .avatar { background: var(--brand-dark-active); border-color: #4c7b70; color: var(--brand-on-dark); }
+.button.primary { background: var(--brand-accent); border-color: var(--brand-accent); color: white; }
+.button.primary:hover { background: var(--brand-accent-hover); border-color: var(--brand-accent-hover); }
+.button:not(.primary):hover { background: var(--brand-light); border-color: #aacac0; }
+.text-button, .row-button:hover { color: var(--brand-main); }
+.department-links a.selected { background: var(--brand-main); border-color: var(--brand-main); color: white; }
+.management-strip { background: var(--brand-light); border-color: #d2e4dc; }
+.management-strip h2, .stat-number { color: var(--brand-dark); }
+.management-strip .eyebrow { color: var(--brand-main); }
+.department-monogram { background: var(--brand-light); color: var(--brand-dark); }
+.department-card:hover { border-color: var(--brand-main); }
+.progress-track { background: #e6efeb; }
+.progress-track>span { background: var(--brand-main); }
+.preview-pill { background: white; border-color: #d2e4dc; color: #426e60; }
+.filters { background: #eaf0ec; }
+.filters button.selected { color: var(--brand-dark); }
+.notice { background: var(--brand-light); border-color: #cddfd5; color: #315f52; }
+.tag.Investigating, .tag.Assigned, .tag.Ongoing, .tag.Submitted, .tag.In-progress { background: var(--brand-light); color: #1d655d; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline-color: var(--brand-main); }
+.sidebar a:focus-visible { outline-color: #e1ad8b; }
+#toast { background: var(--brand-dark); }
+.dialog-header { background: #f8fbf9; }
