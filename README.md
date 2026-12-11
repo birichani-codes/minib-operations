@@ -60,3 +60,11 @@ No dependencies are required. `.local/` is ignored. Hosting provisions the decla
 ## Presentation labels
 
 The interface uses neutral operational wording in place of fictional/demo/preview notices. Internal sample flags, the known shared test password, account IDs and fixtures are retained; this wording update does not convert test identities or seeded incidents into verified production records. Production onboarding and unique per-person credentials remain outstanding.
+
+## Render deployment
+
+Use a Node Web Service, build command `npm run build`, start command `npm start`, Node 24 and health check `/healthz`. The included `render.yaml` configures a free prototype. `RENDER_EXTERNAL_URL` supplies the trusted public origin; set `APP_ORIGIN` when using a custom domain. The adapter ignores client identity and forwarded-host headers, and staff sessions and department permissions still apply.
+
+This separate deployment has no ChatGPT access gate. All documented test accounts are accessible to visitors. Use sample records only. The existing ChatGPT-hosted app and D1 records are unchanged and are not migrated.
+
+The default SQLite file is `.local/render.sqlite`. On a free Render instance, records reset when its filesystem is replaced on restart or deployment. For durable SQLite storage, use a paid service with a disk and set `DATABASE_PATH` to a file under that disk mount. Run one instance. No paid resources are provisioned by this blueprint.

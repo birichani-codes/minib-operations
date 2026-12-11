@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: minib-operations
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 24.24.0
+      - key: DATABASE_PATH
+        value: .local/render.sqlite
