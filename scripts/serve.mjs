@@ -14,7 +14,7 @@ sqlite.exec('PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000; CREATE TABLE IF 
 for(const name of readdirSync('drizzle').filter(n=>n.endsWith('.sql')).sort()){
   if(sqlite.prepare('SELECT name FROM schema_migrations WHERE name=?').get(name))continue;
   sqlite.exec('BEGIN');
-  try{sqlite.exec(readFileSync('drizzle/'+name,'utf8'));sqlite.prepare('INSERT INTO schema_migrations (name) VALUES (?)').run(name);sqlite.exec('COMMIT');}
+  try{sqlite.exec(readFileSync('drizzle/'+name,'utf8').replace(/CREATE TABLE (?!IF NOT EXISTS)/g,'CREATE TABLE IF NOT EXISTS ').replace(/CREATE INDEX (?!IF NOT EXISTS)/g,'CREATE INDEX IF NOT EXISTS '));sqlite.prepare('INSERT INTO schema_migrations (name) VALUES (?)').run(name);sqlite.exec('COMMIT');}
   catch(error){sqlite.exec('ROLLBACK');throw error;}
 }
 const DB={prepare(sql){let args=[];return {bind(...values){args=values;return this;},async first(){return sqlite.prepare(sql).get(...args)||null;},async all(){return {results:sqlite.prepare(sql).all(...args)};},async run(){return {meta:{changes:Number(sqlite.prepare(sql).run(...args).changes)}};}};},async batch(statements){sqlite.exec('BEGIN');try{const results=[];for(const statement of statements)results.push(await statement.run());sqlite.exec('COMMIT');return results;}catch(error){sqlite.exec('ROLLBACK');throw error;}}};

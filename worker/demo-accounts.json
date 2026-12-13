@@ -133,5 +133,23 @@
     "id": "demo-accounts.officer",
     "salt": "9b21d7c1aee01208ea617bf980aef4ff",
     "password_hash": "55f4f3afe58efba603c84e9e2ae79892510b3bcc0a03a2b68073262e059a5ac2"
+  },
+  {
+    "username": "manager",
+    "name": "Demo Manager",
+    "role": "manager",
+    "department": null,
+    "id": "demo-manager",
+    "salt": "2bab9fd61d63661972cac6cf4aec41b7",
+    "password_hash": "46c600ed0b6fc4fa8175245656f5cfbfa42b9a19fe825d0bbcdf9cc79e3c9fef"
+  },
+  {
+    "username": "admin.manager",
+    "name": "Demo Administrator and Manager",
+    "role": "admin",
+    "department": null,
+    "id": "demo-admin.manager",
+    "salt": "7ed87572974b6c587a1679bc410dcfa1",
+    "password_hash": "b6a07ce112000492ddd70815a24fd067211a8acb8bad4dc7cb5002c4c4e2dd0c"
   }
 ]
