@@ -4,7 +4,7 @@ Private Mini/B operations app with persistent dummy staff accounts, server-enfor
 
 ## Ready-made logins
 
-All 15 demonstration accounts use **MiniB@Demo2026!**. Expand **Demo accounts & permissions** on the login screen and choose one to fill the form, then click Sign in.
+All 17 demonstration accounts use **MiniB@Demo2026!**. Expand **Available accounts & permissions** on the login screen and choose one to fill the form, then click Sign in.
 
 | Area | Head | Officer |
 | --- | --- | --- |
@@ -15,12 +15,12 @@ All 15 demonstration accounts use **MiniB@Demo2026!**. Expand **Demo accounts & 
 | Procurement | procurement.head | procurement.officer |
 | Accounts | accounts.head | accounts.officer |
 
-Management usernames: **admin**, **md**, **chief**. Accounts seed once into D1 on the first authenticated request and survive refreshes and deployments. The known demo password is intentional: these are test identities for fictional records, not production staff accounts. Seeds never reset an existing user's password or role. Do not regenerate demo-accounts.json on deployment.
+Management usernames: **admin**, **manager**, **admin.manager**, **md**, **chief**. Missing demo accounts seed into D1 on the first authenticated request and survive refreshes and deployments. The known demo password is intentional: these are test identities for fictional records, not production staff accounts. Seeds never reset an existing user's password or role. Do not regenerate demo-accounts.json on deployment.
 
 ## Permissions
 
-- Administrator: read/write across departments and client directory; review other users' submitted reports.
-- Managing Director / Chief Officer: read across departments and security; review submitted reports. Operational records are read-only.
+- Administrator: manage account active status, additional Manager grants and client directory; read/write operations. Admin alone cannot review reports or approve security recommendations.
+- Manager / Managing Director / Chief Officer: read across departments and security; review submitted reports. Operational records are read-only.
 - Department head: read department activities and submitted reports; manage department activities, own reports, and review another creator's report. Security head also manages cases, projects and client/site directory.
 - Department officer: read department activities and submitted reports; create/update own activities and reports. Security officer also manages Security cases/projects, with read-only client/site access.
 - Draft reports stay private to their author and administrator. Submitted reports cannot have their content edited during review. Reviewed reports are read-only. Nobody can review their own report.
@@ -36,7 +36,7 @@ Shared D1 records replace browser-only saving for this release. Existing browser
 
 Security bookings, guarded investigation/follow-up/closure stages, security projects, six department activity logs, client/site directory, report draft/submission/review/change requests, printable reports, filtered exports and management summaries. Company/site suggestions do not rewrite historical case names. Incident reporting officer and report reviewer are stamped from the authenticated demo account.
 
-Staff logins remain a demonstration. Password reset, real staff invitations/onboarding, MFA, staff-account administration, verified employee identities, file attachments, notifications, emergency distribution, production retention and specialist payroll/accounting workflows are not implemented. An Emergency priority does not send alerts. All demo passwords are listed for testing, so do not store confidential business records in this shared demo.
+Staff logins remain a demonstration. Password reset, automated staff invitations, MFA, verified employee identities, file attachments, SMS/email emergency distribution, production retention and specialist payroll/accounting workflows are not implemented. Emergency report submissions generate in-app reviewer notifications. Emergency case priority alone does not trigger an alert; submitting a case for review notifies management. All demo passwords are listed for testing, so do not store confidential business records in this shared demo.
 
 ## Structure and development
 
@@ -68,3 +68,14 @@ Use a Node Web Service, build command `npm run build`, start command `npm start`
 This separate deployment has no ChatGPT access gate. All documented test accounts are accessible to visitors. Use sample records only. The existing ChatGPT-hosted app and D1 records are unchanged and are not migrated.
 
 The default SQLite file is `.local/render.sqlite`. On a free Render instance, records reset when its filesystem is replaced on restart or deployment. For durable SQLite storage, use a paid service with a disk and set `DATABASE_PATH` to a file under that disk mount. Run one instance. No paid resources are provisioned by this blueprint.
+
+## Manager and administration communication
+
+Use **manager** for management only, **admin** for administration only, or **admin.manager** to demonstrate both roles. All use **MiniB@Demo2026!**. Existing MD and Chief accounts retain management review access. Nobody reviews their own report or security case. Department heads retain review permissions within their department. Account changes revoke sessions; the administrator cannot suspend their own account. Missing seeds are inserted without resetting existing accounts or grants.
+
+- **Notifications**: reviewer alerts when reports or security cases are submitted; author alerts on review/change requests; report comment, access request, reply and staff access alerts. Latest 100 are displayed with an unread count, mark-read/all and 30-second polling while signed in. Recipients and visibility are enforced on the server; removing permissions hides notifications for inaccessible records.
+- **Report conversations**: submit first, open a report, then choose Conversation. The author, permitted reviewers and administration can comment; readers remain limited to the report audience. Author identity and timestamps are server recorded. Comments never approve a report. Draft reports have no conversation.
+- **Access requests**: managers create account/permission requests; administrators see all requests and managers see their own. Replies retain author, date and status. Admins move requests through Open, In progress, Completed or Declined, with a required explanation. Revision checks reject stale replies. Completing a request does not automatically grant permissions; make the explicit change in Staff access.
+- **Staff access**: administration can suspend/reactivate existing accounts and explicitly assign/remove additional Manager permission. Primary department roles remain unchanged; admins create staff accounts with an initial password and a department/primary role; password reset and automated invitations remain future work. Staff account changes are audited.
+
+Communication is in-app only; no SMS or email messages are sent. These demonstration identities share access within each deployed database; use sample records only. Render free storage can reset on restart or deployment.

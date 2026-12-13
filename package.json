@@ -6,7 +6,7 @@
     "dev": "node scripts/dev.mjs",
     "build": "node scripts/build.mjs",
     "test": "node --test tests/*.test.mjs",
-    "check": "node --check ui/app.js && node --check ui/operations.js && node --check ui/permissions.js && node --check dist/server/index.js",
+    "check": "node --check ui/app.js && node --check ui/operations.js && node --check ui/permissions.js && node --check ui/communication.js && node --check worker/communication.js && node --check dist/server/index.js",
     "start": "node scripts/serve.mjs"
   },
   "engines": {
