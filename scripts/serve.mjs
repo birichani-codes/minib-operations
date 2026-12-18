@@ -28,7 +28,7 @@ const server=createServer(async(req,res)=>{
     // server-owned scope; individual access still uses authenticated staff sessions.
     headers.set('oai-authenticated-user-id','render-prototype');
     const request=new Request(origin+(req.url.startsWith('/')?req.url:'/'),{method:req.method,headers,...(!['GET','HEAD'].includes(req.method)?{body:Buffer.concat(chunks)}:{})});
-    const response=await worker.fetch(request,{DB});
+    const response=await worker.fetch(request,{DB,GEMINI_API_KEY:process.env.GEMINI_API_KEY,OPENAI_API_KEY:process.env.OPENAI_API_KEY});
     res.writeHead(response.status,Object.fromEntries(response.headers));res.end(Buffer.from(await response.arrayBuffer()));
   }catch(error){console.error('Request failed:',error.message);if(!res.headersSent)res.writeHead(500);res.end('Server error');}
 });

@@ -44,6 +44,7 @@ export default {async fetch(request,env){const url=new URL(request.url);if(!url.
   if(path==='/api/logout'&&request.method==='POST'){const token=request.headers.get('Cookie')?.match(/minib_session=([a-f0-9]{64})/)?.[1];if(token)await env.DB.prepare('DELETE FROM staff_sessions WHERE token_hash=? AND platform_id=?').bind(await digest(token),platform).run();await audit(env,user,'Signed out');return json({ok:true},200,{'Set-Cookie':'minib_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0'+(url.protocol==='https:'?'; Secure':'')});}
   if(path==='/api/workspace'&&request.method==='GET'){const s=await loadShared(env);return json({revision:s.revision,data:visibleWorkspace(s.data,user)});}
   if(path==='/api/workspace'&&request.method==='PUT'){const raw=await request.text();if(raw.length>3500000)throw new HttpError(413,'Request too large.');return json(await saveWorkspace(env,user,JSON.parse(raw)));}
+  const summary=await summaryRoute(request,env,user,path);if(summary)return summary;
   const security=await securityRoute(request,env,user,path);if(security)return security;
   const communication=await communicationRoute(request,env,user,path);if(communication)return communication;
   throw new HttpError(404,'Route not found.');
